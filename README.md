@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DigiBookbankFrontend
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.7.
@@ -57,3 +58,6 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# Digi_Bookbank_Library_Frontend
+>>>>>>> 1b2004b2e0eeaf4efa1a00f416575ef495f0d705
