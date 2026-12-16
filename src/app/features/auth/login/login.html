@@ -1,44 +1,164 @@
+
 <div class="login-page">
-  <form class="login-card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-    <h1>Digi Book Bank</h1>
-    <p class="subtitle">Librarian Login</p>
 
-    @if (errorMsg()) {
-      <div class="alert">{{ errorMsg() }}</div>
-    }
+  <div class="login-container">
 
-    <div class="field">
-      <label for="email">Email</label>
-      <input id="email" type="email" formControlName="email"
-             placeholder="librarian@college.edu" autocomplete="username" />
-      @if (email.touched && email.invalid) {
-        <small class="error">
-          @if (email.errors?.['required']) { Email is required }
-          @else { Enter a valid email }
-        </small>
-      }
-    </div>
+    <!-- Left Branding Section -->
+    <section class="welcome-section">
 
-    <div class="field">
-      <label for="password">Password</label>
-      <div class="password-wrap">
-        <input id="password" formControlName="password"
-               [type]="hidePassword() ? 'password' : 'text'"
-               placeholder="Enter password" autocomplete="current-password" />
-        <button type="button" class="toggle" (click)="hidePassword.set(!hidePassword())">
-          {{ hidePassword() ? 'Show' : 'Hide' }}
-        </button>
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+          <h2>DIGI BOOK BANK</h2>
+          <span>SMART DIGITAL LIBRARY</span>
+        </div>
       </div>
-      @if (password.touched && password.invalid) {
-        <small class="error">
-          @if (password.errors?.['required']) { Password is required }
-          @else { Minimum 6 characters }
-        </small>
-      }
-    </div>
 
-    <button type="submit" class="btn-primary" [disabled]="loading()">
-      {{ loading() ? 'Signing in...' : 'Login' }}
-    </button>
-  </form>
+      <div class="welcome-content">
+        <span class="welcome-tag">LIBRARY MANAGEMENT SYSTEM</span>
+
+        <h1>
+          Knowledge<br />
+          at Your<br />
+          <span>Fingertips.</span>
+        </h1>
+
+        <p>
+          A smarter way to manage books, students and
+          digital learning resources in one place.
+        </p>
+
+        <div class="feature-list">
+          <div>✓ Digital Book Management</div>
+          <div>✓ Smart Resource Management</div>
+          <div>✓ Secure Librarian Access</div>
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        <span>Empowering Education Through Technology</span>
+      </div>
+
+      <div class="decoration circle-one"></div>
+      <div class="decoration circle-two"></div>
+
+    </section>
+
+
+    <!-- Right Login Section -->
+    <section class="login-section">
+
+      <div class="login-card">
+
+        <div class="login-heading">
+          <div class="login-icon">🔐</div>
+          <span class="portal-label">ADMINISTRATION PORTAL</span>
+          <h2>Welcome Back!</h2>
+          <p>Sign in to access your librarian dashboard.</p>
+        </div>
+
+        @if (errorMsg()) {
+          <div class="alert" role="alert">
+            <span>⚠</span>
+            {{ errorMsg() }}
+          </div>
+        }
+
+        <form [formGroup]="form"
+              (ngSubmit)="onSubmit()"
+              novalidate>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+
+            <div class="input-wrap">
+              <span class="input-icon">✉</span>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="librarian@college.edu"
+                autocomplete="username"
+              />
+            </div>
+
+            @if (email.touched && email.invalid) {
+              <small class="error">
+                @if (email.errors?.['required']) {
+                  Email address is required.
+                } @else {
+                  Please enter a valid email address.
+                }
+              </small>
+            }
+          </div>
+
+
+          <div class="field">
+            <label for="password">Password</label>
+
+            <div class="input-wrap">
+              <span class="input-icon">🔑</span>
+
+              <input
+                id="password"
+                formControlName="password"
+                [type]="hidePassword() ? 'password' : 'text'"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+
+              <button
+                type="button"
+                class="toggle"
+                (click)="hidePassword.set(!hidePassword())"
+                [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
+                {{ hidePassword() ? 'Show' : 'Hide' }}
+              </button>
+            </div>
+
+            @if (password.touched && password.invalid) {
+              <small class="error">
+                @if (password.errors?.['required']) {
+                  Password is required.
+                } @else {
+                  Minimum 6 characters required.
+                }
+              </small>
+            }
+          </div>
+
+
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="loading()">
+
+            @if (loading()) {
+              <span>Signing in...</span>
+            } @else {
+              <span>Sign In to Dashboard</span>
+              <span class="arrow">→</span>
+            }
+
+          </button>
+
+        </form>
+
+        <div class="security-note">
+          <span>🛡</span>
+          Secure access for authorized library administrators.
+        </div>
+
+        <div class="login-footer">
+          <p>© 2026 Digi Book Bank</p>
+          <span>Smart Library Management System</span>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
 </div>
