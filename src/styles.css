@@ -1,1 +1,403 @@
 /* You can add global styles to this file, and also import other style files */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #087F6E;
+  --primary-dark: #123C3A;
+  --primary-light: #DDF3EC;
+  --accent: #D5A85B;
+  --background: #F3F7F5;
+  --surface: #FFFFFF;
+  --text: #193B38;
+  --muted: #788C87;
+  --border: #DCE9E3;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: var(--background);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--surface);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(18,60,58,0.12);
+}
+
+/* LEFT BRANDING */
+
+.welcome-section {
+  position: relative;
+  overflow: hidden;
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: white;
+  background: linear-gradient(
+    145deg,
+    #123C3A,
+    #087F6E,
+    #159B80
+  );
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+}
+
+.brand-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 13px;
+  font-size: 25px;
+}
+
+.brand h2 {
+  font-size: 19px;
+  letter-spacing: 1.5px;
+}
+
+.brand span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  margin: 45px 0;
+}
+
+.welcome-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 9px 13px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.16);
+  margin-bottom: 25px;
+}
+
+.welcome-content h1 {
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.welcome-content h1 span {
+  color: #D5A85B;
+}
+
+.welcome-content p {
+  max-width: 360px;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #D9F0E9;
+}
+
+.feature-list {
+  margin-top: 30px;
+  display: grid;
+  gap: 16px;
+  font-size: 13px;
+  color: #F0FAF6;
+}
+
+.welcome-footer {
+  position: relative;
+  z-index: 2;
+  font-size: 11px;
+  color: #C4E4D9;
+  letter-spacing: 0.5px;
+}
+
+.decoration {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 280px;
+  height: 280px;
+  right: -120px;
+  top: 20%;
+}
+
+.circle-two {
+  width: 200px;
+  height: 200px;
+  right: -80px;
+  top: 28%;
+}
+
+/* RIGHT LOGIN SECTION */
+
+.login-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px;
+  background: var(--surface);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.login-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+  background: var(--primary-light);
+  border-radius: 18px;
+}
+
+.portal-label {
+  color: var(--primary);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.login-heading h2 {
+  color: var(--primary-dark);
+  font-size: 30px;
+  margin: 12px 0 8px;
+}
+
+.login-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* FORM FIELDS */
+
+.field {
+  margin-bottom: 23px;
+}
+
+.field label {
+  display: block;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.input-wrap {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #F8FBF9;
+  padding: 0 13px;
+  transition: 0.25s;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(8,127,110,0.10);
+}
+
+.input-icon {
+  color: var(--primary);
+  font-size: 16px;
+  margin-right: 10px;
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.input-wrap input::placeholder {
+  color: #9AABA5;
+}
+
+.toggle {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.error {
+  display: block;
+  color: #DC2626;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.alert {
+  padding: 12px;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+/* BUTTON */
+
+.btn-primary {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(
+    100deg,
+    #123C3A,
+    #087F6E
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  transition: 0.25s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(8,127,110,0.25);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.arrow {
+  font-size: 20px;
+}
+
+/* FOOTER */
+
+.security-note {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.login-footer {
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid #E8EFEB;
+  text-align: center;
+}
+
+.login-footer p {
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.login-footer span {
+  display: block;
+  font-size: 10px;
+  color: #94A59E;
+  margin-top: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-container {
+    max-width: 480px;
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-section {
+    min-height: 320px;
+    padding: 30px;
+  }
+
+  .welcome-content {
+    margin: 30px 0;
+  }
+
+  .welcome-content h1 {
+    font-size: 38px;
+  }
+
+  .login-section {
+    padding: 35px 25px;
+  }
+
+  .login-footer {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 380px) {
+  .welcome-section {
+    padding: 25px;
+  }
+
+  .login-section {
+    padding: 28px 18px;
+  }
+
+  .welcome-content h1 {
+    font-size: 34px;
+  }
+}
