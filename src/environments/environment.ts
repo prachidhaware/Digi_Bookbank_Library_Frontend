@@ -1,4 +1,4 @@
 export const environment = {
-  production: false,
-  apiUrl: 'https://digi-bookbank-library-backend.onrender.com'
+  production: true,
+  apiUrl: 'https://digi-bookbank-library-backend.onrender.com/api'
 };
