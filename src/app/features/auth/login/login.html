@@ -1,60 +1,72 @@
 
 <div class="login-page">
-
   <div class="login-container">
 
-    <!-- Left Branding Section -->
+    <!-- LEFT: COLLEGE BRANDING -->
     <section class="welcome-section">
 
-      <div class="brand">
-        <div class="brand-icon">📚</div>
-        <div>
-          <h2>DIGI BOOK BANK</h2>
-          <span>SMART DIGITAL LIBRARY</span>
+      <div class="college-brand">
+        <div class="college-logo">📚</div>
+        <div class="college-name">
+          <h2>SWAMI VIVEKANAND</h2>
+          <span>MAHAVIDYALAYA, LATUR</span>
         </div>
       </div>
 
       <div class="welcome-content">
-        <span class="welcome-tag">LIBRARY MANAGEMENT SYSTEM</span>
+        <span class="welcome-tag">DIGITAL LIBRARY INITIATIVE</span>
 
         <h1>
           Knowledge<br />
-          at Your<br />
-          <span>Fingertips.</span>
+          is the key to<br />
+          <span>Success.</span>
         </h1>
 
         <p>
-          A smarter way to manage books, students and
-          digital learning resources in one place.
+          Welcome to Digi Book Bank, a smart digital library
+          platform designed to simplify book management
+          and make educational resources accessible.
         </p>
 
         <div class="feature-list">
-          <div>✓ Digital Book Management</div>
-          <div>✓ Smart Resource Management</div>
-          <div>✓ Secure Librarian Access</div>
+          <div><span>✓</span> Digital Book Management</div>
+          <div><span>✓</span> Student Resource Management</div>
+          <div><span>✓</span> Easy Book Tracking</div>
+          <div><span>✓</span> Secure Administrator Access</div>
         </div>
       </div>
 
       <div class="welcome-footer">
-        <span>Empowering Education Through Technology</span>
+        <div class="gold-line"></div>
+        <p>Empowering Education Through Technology</p>
+        <span>DIGI BOOK BANK · LIBRARY MANAGEMENT SYSTEM</span>
       </div>
 
       <div class="decoration circle-one"></div>
       <div class="decoration circle-two"></div>
+      <div class="decoration circle-three"></div>
 
     </section>
 
-
-    <!-- Right Login Section -->
+    <!-- RIGHT: LOGIN FORM -->
     <section class="login-section">
 
       <div class="login-card">
 
+        <div class="top-label">
+          <span class="status-dot"></span>
+          LIBRARIAN ADMINISTRATION PORTAL
+        </div>
+
         <div class="login-heading">
           <div class="login-icon">🔐</div>
-          <span class="portal-label">ADMINISTRATION PORTAL</span>
+
           <h2>Welcome Back!</h2>
-          <p>Sign in to access your librarian dashboard.</p>
+
+          <p>
+            Sign in with your registered credentials
+            to access the library dashboard.
+          </p>
         </div>
 
         @if (errorMsg()) {
@@ -64,15 +76,19 @@
           </div>
         }
 
-        <form [formGroup]="form"
-              (ngSubmit)="onSubmit()"
-              novalidate>
+        <form
+          [formGroup]="form"
+          (ngSubmit)="onSubmit()"
+          novalidate
+        >
 
+          <!-- EMAIL -->
           <div class="field">
             <label for="email">Email Address</label>
 
             <div class="input-wrap">
               <span class="input-icon">✉</span>
+
               <input
                 id="email"
                 type="email"
@@ -93,7 +109,7 @@
             }
           </div>
 
-
+          <!-- PASSWORD -->
           <div class="field">
             <label for="password">Password</label>
 
@@ -112,7 +128,8 @@
                 type="button"
                 class="toggle"
                 (click)="hidePassword.set(!hidePassword())"
-                [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
+                [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'"
+              >
                 {{ hidePassword() ? 'Show' : 'Hide' }}
               </button>
             </div>
@@ -128,37 +145,37 @@
             }
           </div>
 
-
+          <!-- SUBMIT -->
           <button
             type="submit"
             class="btn-primary"
-            [disabled]="loading()">
-
+            [disabled]="loading()"
+          >
             @if (loading()) {
+              <span class="spinner"></span>
               <span>Signing in...</span>
             } @else {
               <span>Sign In to Dashboard</span>
               <span class="arrow">→</span>
             }
-
           </button>
 
         </form>
 
         <div class="security-note">
           <span>🛡</span>
-          Secure access for authorized library administrators.
+          Your login credentials are protected.
+          Authorized library administrators only.
         </div>
 
         <div class="login-footer">
-          <p>© 2026 Digi Book Bank</p>
-          <span>Smart Library Management System</span>
+          <div class="footer-line"></div>
+          <p>© {{ currentYear }} Digi Book Bank</p>
+          <span>Swami Vivekanand Mahavidyalaya, Latur</span>
         </div>
 
       </div>
-
     </section>
 
   </div>
-
 </div>

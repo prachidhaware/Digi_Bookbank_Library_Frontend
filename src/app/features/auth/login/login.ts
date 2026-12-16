@@ -22,6 +22,8 @@ export class LoginComponent {
   private auth = inject(AuthService);
   private router = inject(Router);
 
+  currentYear = new Date().getFullYear();
+
   loading = signal(false);
   errorMsg = signal('');
   hidePassword = signal(true);
@@ -72,9 +74,7 @@ export class LoginComponent {
             this.errorMsg.set(
               'Invalid email or password. Please try again.'
             );
-          }
-
-          else {
+          } else {
             this.errorMsg.set(
               'Unable to connect to server. Please try again later.'
             );
