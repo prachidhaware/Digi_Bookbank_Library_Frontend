@@ -22,13 +22,20 @@ export const routes: Routes = [
       import('./features/students/student-register/student-register')
         .then(m => m.StudentRegister)
   },
+  // {
+  //   path: 'dashboard',
+  //   canActivate: [authGuard],
+  //   loadComponent: () =>
+  //     import('./features/dashboard/dashboard/dashboard')
+  //       .then(m => m.Dashboard)
+  // },
   {
-    path: 'dashboard',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./features/dashboard/dashboard/dashboard')
-        .then(m => m.Dashboard)
-  },
+  path: 'librarian-dashboard',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./features/librarian/librarian-dashboard/librarian-dashboard')
+      .then(m => m.LibrarianDashboardComponent)
+},
   {
     path: '**',
     redirectTo: ''
