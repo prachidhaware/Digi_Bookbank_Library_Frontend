@@ -148,7 +148,8 @@
   color: #c8a9ae;
 }
 
-/* Main */
+
+/* Main Content */
 
 .main-content {
   flex: 1;
@@ -204,6 +205,7 @@
   place-items: center;
   font-weight: 700;
 }
+
 
 /* Statistics */
 
@@ -267,6 +269,7 @@
   background: #ffebeb;
 }
 
+
 /* Sections */
 
 .section {
@@ -287,6 +290,156 @@
   color: #4b0d1c;
   margin: 0 0 6px;
 }
+
+
+/* Student Excel Upload */
+
+.upload-section {
+  margin-bottom: 30px;
+}
+
+.upload-badge {
+  background: #f8edf0;
+  color: #641326;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.upload-panel {
+  background: white;
+  border: 1px solid #eadde0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.upload-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.upload-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  background: #f8edf0;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.upload-text h3 {
+  color: #4b0d1c;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.upload-text p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 7px;
+}
+
+.upload-text small {
+  color: #999;
+  font-size: 11px;
+}
+
+.upload-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.choose-file-btn,
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.choose-file-btn {
+  background: #f8edf0;
+  color: #641326;
+  border: 1px solid #ead0d7;
+}
+
+.choose-file-btn:hover {
+  background: #f0dfe4;
+}
+
+.upload-btn {
+  background: #641326;
+  color: white;
+  border: 1px solid #641326;
+}
+
+.upload-btn:hover {
+  background: #8b243b;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: #f4f7f4;
+  border: 1px solid #dce9dc;
+  border-radius: 7px;
+  color: #34734a;
+  font-size: 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.file-name {
+  overflow-wrap: anywhere;
+}
+
+.remove-file {
+  background: transparent;
+  border: none;
+  color: #a33;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.upload-error {
+  color: #c0392b;
+  font-size: 12px;
+  margin: 13px 0 0;
+}
+
+.upload-success {
+  color: #238348;
+  font-size: 12px;
+  margin: 13px 0 0;
+}
+
+.upload-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+  color: #888;
+  font-size: 11px;
+}
+
 
 /* Quick Actions */
 
@@ -327,6 +480,7 @@
   font-size: 20px;
 }
 
+
 /* Content Grid */
 
 .content-grid {
@@ -365,7 +519,8 @@
   font-weight: bold;
 }
 
-/* Table */
+
+/* Recent Activities Table */
 
 .table-wrapper {
   overflow-x: auto;
@@ -409,6 +564,7 @@ td {
   background: #e5f6eb;
   color: #238348;
 }
+
 
 /* Due Books */
 
@@ -466,6 +622,7 @@ td {
   white-space: nowrap;
 }
 
+
 /* Popular Books */
 
 .popular-panel {
@@ -508,14 +665,8 @@ td {
   border-radius: 10px;
 }
 
-/* Footer */
 
-.main-footer {
-  text-align: center;
-  color: #999;
-  font-size: 11px;
-  padding: 15px;
-}
+/* Notification */
 
 .notification-message {
   background: #f8edf0;
@@ -535,9 +686,21 @@ td {
   font-size: 18px;
 }
 
+
+/* Footer */
+
+.main-footer {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  padding: 15px;
+}
+
+
 /* Responsive */
 
 @media (max-width: 1100px) {
+
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -549,9 +712,11 @@ td {
   .content-grid {
     grid-template-columns: 1fr;
   }
+
 }
 
 @media (max-width: 700px) {
+
   .sidebar {
     width: 70px;
     min-width: 70px;
@@ -632,4 +797,27 @@ td {
   .popular-list {
     grid-template-columns: 1fr;
   }
+
+  .upload-panel {
+    padding: 17px;
+  }
+
+  .upload-content {
+    align-items: flex-start;
+  }
+
+  .upload-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .choose-file-btn,
+  .upload-btn {
+    width: 100%;
+  }
+
+  .selected-file {
+    justify-content: space-between;
+  }
+
 }

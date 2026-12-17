@@ -15,6 +15,7 @@ export class LibrarianDashboardComponent {
 
   librarianName = 'Librarian';
 
+  // Dashboard Statistics
   stats = [
     {
       title: 'Total Books',
@@ -46,6 +47,7 @@ export class LibrarianDashboardComponent {
     }
   ];
 
+  // Recent Activities
   recentActivities = [
     {
       student: 'Rahul Patil',
@@ -77,6 +79,7 @@ export class LibrarianDashboardComponent {
     }
   ];
 
+  // Books Due Soon
   dueBooks = [
     {
       student: 'Akash More',
@@ -98,6 +101,7 @@ export class LibrarianDashboardComponent {
     }
   ];
 
+  // Popular Books
   popularBooks = [
     { name: 'Java Programming', issued: 45 },
     { name: 'Python Programming', issued: 38 },
@@ -105,9 +109,104 @@ export class LibrarianDashboardComponent {
     { name: 'Operating System', issued: 27 }
   ];
 
+  // Notification
   notification = signal('');
 
+  // Excel Upload States
+  selectedFile = signal<File | null>(null);
+  fileError = signal('');
+  uploadSuccess = signal('');
+
+  // Select Excel File
+  onFileSelected(event: Event): void {
+
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    this.fileError.set('');
+    this.uploadSuccess.set('');
+    this.selectedFile.set(null);
+
+    if (!file) {
+      return;
+    }
+
+    // Allowed File Extensions
+    const allowedExtensions = ['xlsx', 'xls', 'csv'];
+
+    const extension = file.name
+      .split('.')
+      .pop()
+      ?.toLowerCase();
+
+    if (!extension || !allowedExtensions.includes(extension)) {
+
+      this.fileError.set(
+        'Invalid file format. Please select .xlsx, .xls or .csv file.'
+      );
+
+      input.value = '';
+      return;
+    }
+
+    // Maximum File Size: 10 MB
+    if (file.size > 10 * 1024 * 1024) {
+
+      this.fileError.set(
+        'File size must not exceed 10 MB.'
+      );
+
+      input.value = '';
+      return;
+    }
+
+    this.selectedFile.set(file);
+  }
+
+  // Upload Student Excel Sheet (Frontend Only)
+  uploadStudentList(): void {
+
+    const file = this.selectedFile();
+
+    if (!file) {
+      this.fileError.set('Please select a file first.');
+      return;
+    }
+
+    this.uploadSuccess.set(
+      `${file.name} selected successfully. Backend integration is pending.`
+    );
+
+    this.selectedFile.set(null);
+
+    const input = document.getElementById(
+      'studentExcel'
+    ) as HTMLInputElement | null;
+
+    if (input) {
+      input.value = '';
+    }
+  }
+
+  // Remove Selected File
+  removeSelectedFile(): void {
+
+    this.selectedFile.set(null);
+    this.fileError.set('');
+    this.uploadSuccess.set('');
+
+    const input = document.getElementById(
+      'studentExcel'
+    ) as HTMLInputElement | null;
+
+    if (input) {
+      input.value = '';
+    }
+  }
+
+  // Dashboard Notifications
   showNotification(message: string): void {
     this.notification.set(message);
   }
+
 }

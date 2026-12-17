@@ -6,6 +6,7 @@
 
     <div class="brand">
       <div class="brand-icon">📚</div>
+
       <div>
         <h2>Digi Book Bank</h2>
         <span>LIBRARY MANAGEMENT</span>
@@ -14,6 +15,7 @@
 
     <div class="profile">
       <div class="profile-icon">👤</div>
+
       <div>
         <h3>{{ librarianName }}</h3>
         <span>Librarian</span>
@@ -21,45 +23,56 @@
     </div>
 
     <nav class="navigation">
+
       <p class="nav-heading">MAIN MENU</p>
 
       <a class="nav-link active">
-        <span>▦</span> Dashboard
+        <span>▦</span>
+        Dashboard
       </a>
 
       <a class="nav-link">
-        <span>📚</span> Manage Books
+        <span>📚</span>
+        Manage Books
       </a>
 
       <a class="nav-link">
-        <span>👨‍🎓</span> Students
+        <span>👨‍🎓</span>
+        Students
       </a>
 
       <a class="nav-link">
-        <span>📤</span> Issue Books
+        <span>📤</span>
+        Issue Books
       </a>
 
       <a class="nav-link">
-        <span>📥</span> Return Books
+        <span>📥</span>
+        Return Books
       </a>
 
       <a class="nav-link">
-        <span>⏰</span> Overdue Books
+        <span>⏰</span>
+        Overdue Books
       </a>
 
       <a class="nav-link">
-        <span>📊</span> Reports
+        <span>📊</span>
+        Reports
       </a>
 
       <p class="nav-heading settings-heading">OTHER</p>
 
       <a class="nav-link">
-        <span>⚙️</span> Settings
+        <span>⚙️</span>
+        Settings
       </a>
 
       <a class="nav-link logout">
-        <span>↪</span> Logout
+        <span>↪</span>
+        Logout
       </a>
+
     </nav>
 
     <div class="sidebar-footer">
@@ -70,41 +83,66 @@
 
   </aside>
 
+
   <!-- Main Content -->
   <main class="main-content">
 
     <!-- Header -->
     <header class="topbar">
+
       <div>
         <h1>Librarian Dashboard</h1>
         <p>Welcome back! Here's your library overview.</p>
       </div>
 
       <div class="topbar-right">
-        <span class="today-date">📅 {{ currentYear }}</span>
+
+        <span class="today-date">
+          📅 {{ currentYear }}
+        </span>
+
         <div class="notification-icon">🔔</div>
+
         <div class="user-avatar">L</div>
+
       </div>
+
     </header>
+
 
     <!-- Notification -->
     @if (notification()) {
+
       <div class="notification-message">
+
         {{ notification() }}
-        <button (click)="notification.set('')">×</button>
+
+        <button
+          type="button"
+          (click)="notification.set('')">
+          ×
+        </button>
+
       </div>
+
     }
+
 
     <!-- Statistics -->
     <section class="stats-grid">
 
       @for (stat of stats; track stat.title) {
+
         <div class="stat-card">
 
           <div class="stat-info">
+
             <p>{{ stat.title }}</p>
+
             <h2>{{ stat.value | number }}</h2>
+
             <span>{{ stat.change }}</span>
+
           </div>
 
           <div class="stat-icon" [ngClass]="stat.color">
@@ -112,59 +150,241 @@
           </div>
 
         </div>
+
       }
 
     </section>
 
+
+    <!-- Student Excel Upload -->
+    <section class="section upload-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Student Registration Database</h2>
+
+          <p>
+            Upload the official college student list
+            to authorize student registration.
+          </p>
+        </div>
+
+        <span class="upload-badge">
+          Excel Upload
+        </span>
+
+      </div>
+
+
+      <div class="upload-panel">
+
+        <div class="upload-content">
+
+          <div class="upload-icon">
+            📊
+          </div>
+
+          <div class="upload-text">
+
+            <h3>Upload Student Excel Sheet</h3>
+
+            <p>
+              Select the official college student information file.
+              Only students included in this list will be eligible
+              for library registration.
+            </p>
+
+            <small>
+              Supported formats: .xlsx, .xls, .csv |
+              Maximum file size: 10 MB
+            </small>
+
+          </div>
+
+        </div>
+
+
+        <!-- File Selection -->
+        <div class="upload-controls">
+
+          <input
+            type="file"
+            id="studentExcel"
+            accept=".xlsx,.xls,.csv"
+            hidden
+            (change)="onFileSelected($event)"
+          />
+
+
+          <label
+            for="studentExcel"
+            class="choose-file-btn">
+
+            📁 Choose Excel File
+
+          </label>
+
+
+          <!-- Selected File -->
+          @if (selectedFile(); as file) {
+
+            <div class="selected-file">
+
+              <span class="file-name">
+                📄 {{ file.name }}
+              </span>
+
+              <button
+                type="button"
+                class="remove-file"
+                (click)="removeSelectedFile()"
+                aria-label="Remove selected file">
+
+                ×
+
+              </button>
+
+            </div>
+
+
+            <button
+              type="button"
+              class="upload-btn"
+              (click)="uploadStudentList()">
+
+              ⬆ Upload Student List
+
+            </button>
+
+          }
+
+        </div>
+
+
+        <!-- File Error -->
+        @if (fileError()) {
+
+          <p class="upload-error">
+            ⚠️ {{ fileError() }}
+          </p>
+
+        }
+
+
+        <!-- Upload Success Message -->
+        @if (uploadSuccess()) {
+
+          <p class="upload-success">
+            ✓ {{ uploadSuccess() }}
+          </p>
+
+        }
+
+
+        <!-- Security Note -->
+        <div class="upload-note">
+
+          <span>🔒</span>
+
+          Student information will be securely stored
+          after backend integration.
+
+        </div>
+
+      </div>
+
+    </section>
+
+
     <!-- Quick Actions -->
     <section class="section">
+
       <div class="section-heading">
+
         <div>
           <h2>Quick Actions</h2>
           <p>Frequently used library operations</p>
         </div>
+
       </div>
+
 
       <div class="quick-actions">
 
-        <button class="action-card" (click)="showNotification('Connect the Add Book page to this action.')">
+        <button
+          type="button"
+          class="action-card"
+          (click)="showNotification('Connect the Add Book page to this action.')">
+
           <span class="action-icon">➕</span>
           <span>Add New Book</span>
+
         </button>
 
-        <button class="action-card" (click)="showNotification('Connect the Issue Book page to this action.')">
+
+        <button
+          type="button"
+          class="action-card"
+          (click)="showNotification('Connect the Issue Book page to this action.')">
+
           <span class="action-icon">📤</span>
           <span>Issue Book</span>
+
         </button>
 
-        <button class="action-card" (click)="showNotification('Connect the Return Book page to this action.')">
+
+        <button
+          type="button"
+          class="action-card"
+          (click)="showNotification('Connect the Return Book page to this action.')">
+
           <span class="action-icon">📥</span>
           <span>Return Book</span>
+
         </button>
 
-        <button class="action-card" (click)="showNotification('Connect the Student Management page to this action.')">
+
+        <button
+          type="button"
+          class="action-card"
+          (click)="showNotification('Connect the Student Management page to this action.')">
+
           <span class="action-icon">👨‍🎓</span>
           <span>Manage Students</span>
+
         </button>
 
       </div>
+
     </section>
+
 
     <!-- Recent Activities and Due Books -->
     <section class="content-grid">
 
+
+      <!-- Recent Activities -->
       <div class="panel activity-panel">
 
         <div class="panel-heading">
+
           <div>
             <h2>Recent Activities</h2>
             <p>Latest book transactions</p>
           </div>
-          <span class="view-label">Recent</span>
+
+          <span class="view-label">
+            Recent
+          </span>
+
         </div>
 
+
         <div class="table-wrapper">
+
           <table>
+
             <thead>
               <tr>
                 <th>Student</th>
@@ -175,54 +395,91 @@
               </tr>
             </thead>
 
+
             <tbody>
+
               @for (activity of recentActivities; track $index) {
+
                 <tr>
+
                   <td>{{ activity.student }}</td>
+
                   <td>{{ activity.book }}</td>
+
                   <td>{{ activity.action }}</td>
+
                   <td>{{ activity.date }}</td>
+
                   <td>
-                    <span class="status"
+
+                    <span
+                      class="status"
                       [ngClass]="activity.status.toLowerCase()">
+
                       {{ activity.status }}
+
                     </span>
+
                   </td>
+
                 </tr>
+
               }
+
             </tbody>
+
           </table>
+
         </div>
 
       </div>
+
 
       <!-- Due Books -->
       <div class="panel due-panel">
 
         <div class="panel-heading">
+
           <div>
             <h2>Books Due Soon</h2>
             <p>Upcoming return dates</p>
           </div>
-          <span class="due-count">{{ dueBooks.length }}</span>
+
+          <span class="due-count">
+            {{ dueBooks.length }}
+          </span>
+
         </div>
+
 
         <div class="due-list">
 
           @for (book of dueBooks; track $index) {
+
             <div class="due-item">
 
-              <div class="book-icon">📕</div>
-
-              <div class="due-details">
-                <h4>{{ book.book }}</h4>
-                <p>{{ book.student }}</p>
-                <small>Due: {{ book.dueDate }}</small>
+              <div class="book-icon">
+                📕
               </div>
 
-              <span class="days-left">{{ book.daysLeft }}</span>
+              <div class="due-details">
+
+                <h4>{{ book.book }}</h4>
+
+                <p>{{ book.student }}</p>
+
+                <small>
+                  Due: {{ book.dueDate }}
+                </small>
+
+              </div>
+
+              <span class="days-left">
+                {{ book.daysLeft }}
+              </span>
 
             </div>
+
           }
 
         </div>
@@ -231,43 +488,63 @@
 
     </section>
 
+
     <!-- Popular Books -->
     <section class="panel popular-panel">
 
       <div class="panel-heading">
+
         <div>
           <h2>Popular Books</h2>
           <p>Most borrowed books in the library</p>
         </div>
+
       </div>
+
 
       <div class="popular-list">
 
         @for (book of popularBooks; track book.name) {
+
           <div class="popular-item">
 
             <div class="popular-info">
+
               <span>📘 {{ book.name }}</span>
-              <strong>{{ book.issued }} issues</strong>
+
+              <strong>
+                {{ book.issued }} issues
+              </strong>
+
             </div>
 
+
             <div class="progress-bar">
-              <div class="progress-fill"
+
+              <div
+                class="progress-fill"
                 [style.width.%]="(book.issued / 45) * 100">
               </div>
+
             </div>
 
           </div>
+
         }
 
       </div>
 
     </section>
 
+
+    <!-- Footer -->
     <footer class="main-footer">
-      Digi Book Bank | Swami Vivekanand Mahavidyalaya, Latur
+
+      Digi Book Bank |
+      Swami Vivekanand Mahavidyalaya, Latur
+
     </footer>
 
   </main>
-</div>
 
+</div>
