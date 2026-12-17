@@ -20,7 +20,7 @@ export const routes: Routes = [
     path: 'students/register',
     loadComponent: () =>
       import('./features/students/student-register/student-register')
-        .then(m => m.StudentRegister)
+        .then(m => m.StudentRegisterComponent)
   },
   // {
   //   path: 'dashboard',

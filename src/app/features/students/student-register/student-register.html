@@ -1,1 +1,260 @@
-<p>student-register works!</p>
+
+<div class="registration-page">
+
+  <!-- HEADER -->
+  <header class="navbar">
+
+    <div class="brand">
+      <span class="brand-white">DIGI</span>
+      <span class="brand-gold">BOOK BANK</span>
+    </div>
+
+    <div class="header-label">
+      STUDENT MANAGEMENT PORTAL
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-content">
+
+    <div class="form-card">
+
+      <!-- FORM HEADING -->
+      <div class="form-heading">
+
+        <div class="heading-icon">🎓</div>
+
+        <p class="small-heading">DIGI BOOK BANK</p>
+
+        <h1>Student Registration</h1>
+
+        <p class="subtitle">
+          Enter student information to create an authorized library record.
+        </p>
+
+        <div class="gold-line"></div>
+
+      </div>
+
+      <!-- FORM -->
+      <form
+        [formGroup]="registrationForm"
+        (ngSubmit)="onSubmit()"
+        novalidate>
+
+        <div class="form-grid">
+
+          <!-- STUDENT NAME -->
+          <div class="form-group full-width">
+
+            <label for="studentName">Student Full Name *</label>
+
+            <input
+              type="text"
+              id="studentName"
+              formControlName="studentName"
+              placeholder="Enter student full name"
+            />
+
+            <small class="field-error"
+              *ngIf="f.studentName.touched && f.studentName.errors?.['required']">
+              Student name is required.
+            </small>
+
+            <small class="field-error"
+              *ngIf="f.studentName.touched && f.studentName.errors?.['minlength']">
+              Name must contain at least 3 characters.
+            </small>
+
+          </div>
+
+          <!-- MOBILE NUMBER -->
+          <div class="form-group">
+
+            <label for="mobileNumber">Mobile Number *</label>
+
+            <input
+              type="tel"
+              id="mobileNumber"
+              maxlength="10"
+              formControlName="mobileNumber"
+              placeholder="Enter 10-digit mobile number"
+            />
+
+            <small class="field-error"
+              *ngIf="f.mobileNumber.touched && f.mobileNumber.invalid">
+              Enter a valid 10-digit mobile number.
+            </small>
+
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+
+            <label for="email">Email Address *</label>
+
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="Enter student email"
+            />
+
+            <small class="field-error"
+              *ngIf="f.email.touched && f.email.invalid">
+              Enter a valid email address.
+            </small>
+
+          </div>
+
+          <!-- DEPARTMENT -->
+          <div class="form-group">
+
+            <label for="department">Department *</label>
+
+            <select
+              id="department"
+              formControlName="department">
+
+              <option value="" disabled>Select Department</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Commerce">Commerce</option>
+              <option value="Science">Science</option>
+              <option value="Arts">Arts</option>
+              <option value="Management">Management</option>
+              <option value="Other">Other</option>
+
+            </select>
+
+            <small class="field-error"
+              *ngIf="f.department.touched && f.department.invalid">
+              Please select a department.
+            </small>
+
+          </div>
+
+          <!-- CLASS -->
+          <div class="form-group">
+
+            <label for="studentClass">Student Class *</label>
+
+            <select
+              id="studentClass"
+              formControlName="studentClass">
+
+              <option value="" disabled>Select Class</option>
+              <option value="First Year">First Year</option>
+              <option value="Second Year">Second Year</option>
+              <option value="Third Year">Third Year</option>
+              <option value="Final Year">Final Year</option>
+              <option value="Other">Other</option>
+
+            </select>
+
+            <small class="field-error"
+              *ngIf="f.studentClass.touched && f.studentClass.invalid">
+              Please select a class.
+            </small>
+
+          </div>
+
+          <!-- STUDENT PHOTO -->
+          <div class="form-group full-width">
+
+            <label>Student Photo *</label>
+
+            <div class="photo-upload">
+
+              <div class="photo-preview">
+
+                <img
+                  *ngIf="photoPreview"
+                  [src]="photoPreview"
+                  alt="Student photo preview"
+                />
+
+                <span *ngIf="!photoPreview" class="photo-placeholder">
+                  👤
+                </span>
+
+              </div>
+
+              <div class="photo-details">
+
+                <h3>Upload Student Photo</h3>
+
+                <p>Choose a clear student profile photograph.</p>
+
+                <label for="studentPhoto" class="photo-button">
+                  Choose Photo
+                </label>
+
+                <input
+                  type="file"
+                  id="studentPhoto"
+                  accept="image/*"
+                  (change)="onPhotoSelected($event)"
+                />
+
+                <button
+                  *ngIf="selectedPhoto"
+                  type="button"
+                  class="remove-photo"
+                  (click)="removePhoto()">
+                  Remove Photo
+                </button>
+
+                <small>JPG, PNG or other image formats. Maximum 5 MB.</small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- MESSAGES -->
+        <div *ngIf="successMessage" class="success-message">
+          {{ successMessage }}
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="reset-button"
+            (click)="resetForm()">
+            Reset
+          </button>
+
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="loading">
+
+            {{ loading ? 'Saving...' : 'Register Student →' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+      <p class="form-footer">
+        SmartLibrary | Swami Vivekanand Mahavidyalaya, Latur
+      </p>
+
+    </div>
+
+  </main>
+
+</div>
+
