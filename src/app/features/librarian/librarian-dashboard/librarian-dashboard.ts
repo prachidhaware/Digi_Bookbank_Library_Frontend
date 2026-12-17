@@ -137,7 +137,7 @@ export class LibrarianDashboardComponent {
       return;
     }
 
-    // Allowed formats
+    // Allowed file formats
     const allowedExtensions = ['xlsx', 'xls', 'csv'];
 
     const extension = file.name
@@ -151,6 +151,14 @@ export class LibrarianDashboardComponent {
         'Invalid file format. Select .xlsx, .xls or .csv.'
       );
 
+      input.value = '';
+      return;
+    }
+
+    // Empty file validation
+    if (file.size === 0) {
+
+      this.fileError.set('The selected file is empty.');
       input.value = '';
       return;
     }
@@ -169,7 +177,7 @@ export class LibrarianDashboardComponent {
     this.selectedFile.set(file);
   }
 
-  // Send Excel File to Spring Boot
+  // Upload Student Excel File to Spring Boot
   uploadStudentList(): void {
 
     const file = this.selectedFile();
@@ -187,31 +195,41 @@ export class LibrarianDashboardComponent {
     this.uploadSuccess.set('');
     this.uploading.set(true);
 
-    this.studentUploadService.uploadStudentExcel(file)
+    this.studentUploadService
+      .uploadStudentExcel(file)
       .subscribe({
 
         next: (response) => {
 
           this.uploading.set(false);
 
-          if (response.success === false) {
+          // Build accurate import summary
+          const summary =
+            `${response.message} ` +
+            `Total: ${response.totalRecords}, ` +
+            `Imported: ${response.importedRecords}, ` +
+            `Skipped: ${response.skippedRecords}.`;
+
+          this.uploadSuccess.set(summary);
+
+          // Show first few row errors, if any
+          if (response.errors?.length) {
+
+            const errorSummary = response.errors
+              .slice(0, 5)
+              .join(' | ');
+
             this.fileError.set(
-              response.message || 'Student list upload failed.'
+              `Some records were skipped: ${errorSummary}`
             );
-            return;
           }
 
-          this.uploadSuccess.set(
-            response.message || 'Student list uploaded successfully.'
-          );
-
-          // Clear selected file after successful upload
+          // Clear selected file after server response
           this.selectedFile.set(null);
           this.resetFileInput();
 
-          // Show upload result
           this.showNotification(
-            response.message || 'Student list uploaded successfully.'
+            `${response.importedRecords} students imported successfully.`
           );
         },
 
@@ -219,19 +237,39 @@ export class LibrarianDashboardComponent {
 
           this.uploading.set(false);
 
-          let message = 'Unable to upload student list. Please try again.';
+          let message =
+            'Unable to upload student list. Please try again.';
 
           if (error.status === 0) {
-            message = 'Cannot connect to Spring Boot backend. Check whether the server is running.';
+
+            message =
+              'Cannot connect to backend. Check your Spring Boot server and API URL.';
+
           } else if (error.status === 401) {
-            message = 'Your session has expired. Please login again.';
+
+            message =
+              'Your session has expired. Please login again.';
+
           } else if (error.status === 403) {
-            message = 'You are not authorized to upload student records.';
+
+            message =
+              'You are not authorized to upload student records.';
+
           } else if (error.status === 413) {
-            message = 'The uploaded file is too large.';
+
+            message =
+              'The uploaded file is too large.';
+
+          } else if (typeof error.error === 'string') {
+
+            message = error.error;
+
           } else if (error.error?.message) {
+
             message = error.error.message;
+
           } else if (error.error?.error) {
+
             message = error.error.error;
           }
 

@@ -13,17 +13,20 @@ export class StudentUploadService {
 
   private http = inject(HttpClient);
 
-  // Proposed Spring Boot API endpoint
+  // Backend: /api/librarian/students/import
+  // environment.apiUrl should already end with /api
   private readonly uploadUrl =
-    `${environment.apiUrl}/api/students/upload`;
+    `${environment.apiUrl}/librarian/students/import`;
 
   uploadStudentExcel(file: File): Observable<StudentUploadResponse> {
 
     const formData = new FormData();
 
-    // Field name must match Spring Boot @RequestParam("file")
+    // Must match @RequestParam("file") in StudentController
     formData.append('file', file);
 
+    // Do not manually set Content-Type.
+    // Browser automatically sets multipart/form-data boundary.
     return this.http.post<StudentUploadResponse>(
       this.uploadUrl,
       formData
