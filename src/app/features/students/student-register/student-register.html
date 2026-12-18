@@ -4,18 +4,30 @@
   <!-- HEADER -->
   <header class="navbar">
     <div class="brand">
-      <span class="brand-white">DIGI</span>
-      <span class="brand-gold">BOOK BANK</span>
+      <div class="brand-icon">D</div>
+      <div class="brand-text">
+        <span class="brand-white">DIGI</span>
+        <span class="brand-gold"> BOOK BANK</span>
+        <small>SMART DIGITAL LIBRARY</small>
+      </div>
     </div>
-    <div class="header-label">STUDENT MANAGEMENT PORTAL</div>
+
+    <div class="header-label">
+      <span class="header-dot"></span>
+      STUDENT MANAGEMENT PORTAL
+    </div>
   </header>
 
+  <!-- MAIN CONTENT -->
   <main class="page-content">
+
     <div class="form-card">
 
-      <!-- HEADING -->
+      <!-- FORM HEADING -->
       <div class="form-heading">
+
         <div class="heading-icon">🎓</div>
+
         <p class="small-heading">DIGI BOOK BANK</p>
 
         <h1>
@@ -40,9 +52,42 @@
         </p>
 
         <div class="gold-line"></div>
+
       </div>
 
-      <!-- STEP 1: MOBILE NUMBER -->
+      <!-- STEP INDICATOR -->
+      <div class="step-indicator" *ngIf="currentStep !== 'success'">
+
+        <div class="step-item" [class.active]="currentStep === 'mobile'"
+          [class.completed]="currentStep === 'otp' || currentStep === 'details'">
+          <span>1</span>
+          <small>Mobile</small>
+        </div>
+
+        <div class="step-line"
+          [class.completed]="currentStep === 'otp' || currentStep === 'details'">
+        </div>
+
+        <div class="step-item"
+          [class.active]="currentStep === 'otp'"
+          [class.completed]="currentStep === 'details'">
+          <span>2</span>
+          <small>OTP</small>
+        </div>
+
+        <div class="step-line"
+          [class.completed]="currentStep === 'details'">
+        </div>
+
+        <div class="step-item"
+          [class.active]="currentStep === 'details'">
+          <span>3</span>
+          <small>Details</small>
+        </div>
+
+      </div>
+
+      <!-- STEP 1: MOBILE VERIFICATION -->
       <form
         *ngIf="currentStep === 'mobile'"
         [formGroup]="mobileForm"
@@ -50,12 +95,13 @@
         novalidate>
 
         <div class="form-group full-width">
+
           <label for="mobileNumber">
-            Registered Mobile Number *
+            Registered Mobile Number <span>*</span>
           </label>
 
           <div class="mobile-input">
-            <span>+91</span>
+            <div class="country-code">+91</div>
 
             <input
               id="mobileNumber"
@@ -68,27 +114,28 @@
             />
           </div>
 
-          <small
-            class="field-error"
+          <small class="field-error"
             *ngIf="mobileControl.touched && mobileControl.invalid">
             Please enter a valid 10-digit Indian mobile number.
           </small>
+
         </div>
 
         <div class="info-message">
-          Your mobile number must be registered by the librarian.
+          <span class="message-icon">ⓘ</span>
+          Your mobile number must already be registered by the librarian.
           Only authorised students can continue.
         </div>
 
-        <div class="form-actions">
-          <button
-            type="submit"
-            class="submit-button"
-            [disabled]="loading">
+        <button
+          type="submit"
+          class="submit-button full-button"
+          [disabled]="loading">
 
-            {{ loading ? 'Checking...' : 'Send OTP →' }}
-          </button>
-        </div>
+          {{ loading ? 'Checking...' : 'Send OTP →' }}
+
+        </button>
+
       </form>
 
       <!-- STEP 2: OTP VERIFICATION -->
@@ -99,38 +146,45 @@
         novalidate>
 
         <div class="otp-mobile">
-          OTP sent to
-          <strong>+91 {{ mobileNumber }}</strong>
+          <div class="otp-icon">✉</div>
+
+          <div>
+            <small>OTP sent to</small>
+            <strong>+91 {{ mobileNumber }}</strong>
+          </div>
 
           <button
             type="button"
             class="text-button"
             (click)="changeMobileNumber()">
-            Change number
+            Change
           </button>
         </div>
 
         <div class="form-group full-width">
-          <label for="otp">Enter 6-Digit OTP *</label>
+
+          <label for="otp">Enter 6-Digit OTP <span>*</span></label>
 
           <input
             id="otp"
+            class="otp-input"
             type="text"
             maxlength="6"
             inputmode="numeric"
             autocomplete="one-time-code"
             formControlName="otp"
-            placeholder="Enter OTP"
+            placeholder="Enter your OTP"
           />
 
-          <small
-            class="field-error"
+          <small class="field-error"
             *ngIf="otpControl.touched && otpControl.invalid">
             Please enter a valid 6-digit OTP.
           </small>
+
         </div>
 
         <div class="form-actions">
+
           <button
             type="button"
             class="reset-button"
@@ -143,18 +197,24 @@
             type="submit"
             class="submit-button"
             [disabled]="loading">
-
             {{ loading ? 'Verifying...' : 'Verify OTP →' }}
           </button>
+
         </div>
+
       </form>
 
-      <!-- STEP 3: VERIFIED STUDENT DETAILS -->
+      <!-- STEP 3: STUDENT DETAILS -->
       <div *ngIf="currentStep === 'details' && student">
 
         <div class="verified-banner">
-          <span>✓</span>
+          <span class="verified-icon">✓</span>
           Mobile number verified successfully.
+        </div>
+
+        <div class="section-heading">
+          <h2>Student Information</h2>
+          <p>These details are fetched from college records.</p>
         </div>
 
         <div class="form-grid">
@@ -204,67 +264,73 @@
             />
           </div>
 
-          <!-- STUDENT PHOTO -->
-          <div class="form-group full-width">
-            <label>Student Photo *</label>
+        </div>
 
-            <div class="photo-upload">
+        <!-- PHOTO UPLOAD -->
+        <div class="photo-section">
 
-              <div class="photo-preview">
+          <div class="section-heading">
+            <h2>Student Photograph</h2>
+            <p>Upload a recent and clear profile photograph.</p>
+          </div>
 
-                <img
-                  *ngIf="photoPreview"
-                  [src]="photoPreview"
-                  alt="Student photo preview"
-                />
+          <div class="photo-upload">
 
-                <span
-                  *ngIf="!photoPreview"
-                  class="photo-placeholder">
-                  👤
-                </span>
+            <div class="photo-preview">
 
-              </div>
+              <img
+                *ngIf="photoPreview"
+                [src]="photoPreview"
+                alt="Student photo preview"
+              />
 
-              <div class="photo-details">
-                <h3>Upload Student Photo</h3>
-
-                <p>
-                  Choose a clear student profile photograph.
-                </p>
-
-                <label
-                  for="studentPhoto"
-                  class="photo-button">
-                  Choose Photo
-                </label>
-
-                <input
-                  type="file"
-                  id="studentPhoto"
-                  accept="image/jpeg,image/png,image/webp"
-                  (change)="onPhotoSelected($event)"
-                />
-
-                <button
-                  *ngIf="selectedPhoto"
-                  type="button"
-                  class="remove-photo"
-                  (click)="removePhoto()">
-                  Remove Photo
-                </button>
-
-                <small>
-                  JPG, PNG or WEBP. Maximum 5 MB.
-                </small>
+              <div *ngIf="!photoPreview" class="photo-placeholder">
+                <span>👤</span>
+                <small>Photo Preview</small>
               </div>
 
             </div>
+
+            <div class="photo-details">
+
+              <h3>Upload Your Photo</h3>
+
+              <p>
+                Choose a clear photograph with your face visible.
+              </p>
+
+              <label for="studentPhoto" class="photo-button">
+                <span>＋</span> Choose Photo
+              </label>
+
+              <input
+                type="file"
+                id="studentPhoto"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onPhotoSelected($event)"
+              />
+
+              <button
+                *ngIf="selectedPhoto"
+                type="button"
+                class="remove-photo"
+                (click)="removePhoto()">
+                Remove Photo
+              </button>
+
+              <small>JPG, PNG or WEBP · Maximum 5 MB</small>
+
+              <div *ngIf="selectedPhoto" class="selected-file">
+                ✓ {{ selectedPhoto.name }}
+              </div>
+
+            </div>
+
           </div>
         </div>
 
-        <!-- REGISTRATION ACTIONS -->
-        <div class="form-actions">
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions registration-actions">
 
           <button
             type="button"
@@ -285,6 +351,7 @@
           </button>
 
         </div>
+
       </div>
 
       <!-- STEP 4: SUCCESS -->
@@ -294,22 +361,26 @@
 
         <div class="success-icon">✓</div>
 
+        <p class="small-heading">DIGI BOOK BANK</p>
+
         <h2>Registration Successful!</h2>
 
         <p>
           Your student registration has been completed successfully.
-          You can now contact the librarian for further assistance.
+          Your details and photograph have been submitted.
         </p>
 
         <a routerLink="/" class="submit-button home-button">
           Back to Home
         </a>
+
       </div>
 
       <!-- SUCCESS MESSAGE -->
       <div
         *ngIf="successMessage && currentStep !== 'success'"
         class="success-message">
+        <span>✓</span>
         {{ successMessage }}
       </div>
 
@@ -317,14 +388,19 @@
       <div
         *ngIf="errorMessage"
         class="error-message">
+        <span>!</span>
         {{ errorMessage }}
       </div>
 
       <!-- FOOTER -->
-      <p class="form-footer">
-        SmartLibrary | Swami Vivekanand Mahavidyalaya, Latur
-      </p>
+      <div class="form-footer">
+        <p>SMART DIGITAL LIBRARY</p>
+        <span>Swami Vivekanand Mahavidyalaya, Latur</span>
+        <small>Empowering Education Through Technology</small>
+      </div>
 
     </div>
+
   </main>
+
 </div>
