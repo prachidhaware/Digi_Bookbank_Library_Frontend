@@ -148,7 +148,6 @@
   color: #c8a9ae;
 }
 
-
 /* Main Content */
 
 .main-content {
@@ -205,7 +204,6 @@
   place-items: center;
   font-weight: 700;
 }
-
 
 /* Statistics */
 
@@ -269,7 +267,6 @@
   background: #ffebeb;
 }
 
-
 /* Sections */
 
 .section {
@@ -290,7 +287,6 @@
   color: #4b0d1c;
   margin: 0 0 6px;
 }
-
 
 /* Student Excel Upload */
 
@@ -381,14 +377,25 @@
   background: #f0dfe4;
 }
 
+.choose-file-btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .upload-btn {
   background: #641326;
   color: white;
   border: 1px solid #641326;
 }
 
-.upload-btn:hover {
+.upload-btn:hover:not(:disabled) {
   background: #8b243b;
+}
+
+.upload-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .selected-file {
@@ -417,6 +424,11 @@
   cursor: pointer;
 }
 
+.remove-file:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .upload-error {
   color: #c0392b;
   font-size: 12px;
@@ -439,7 +451,6 @@
   color: #888;
   font-size: 11px;
 }
-
 
 /* Quick Actions */
 
@@ -480,7 +491,6 @@
   font-size: 20px;
 }
 
-
 /* Content Grid */
 
 .content-grid {
@@ -518,7 +528,6 @@
   font-size: 12px;
   font-weight: bold;
 }
-
 
 /* Recent Activities Table */
 
@@ -564,7 +573,6 @@ td {
   background: #e5f6eb;
   color: #238348;
 }
-
 
 /* Due Books */
 
@@ -622,7 +630,6 @@ td {
   white-space: nowrap;
 }
 
-
 /* Popular Books */
 
 .popular-panel {
@@ -665,7 +672,6 @@ td {
   border-radius: 10px;
 }
 
-
 /* Notification */
 
 .notification-message {
@@ -676,6 +682,8 @@ td {
   border-radius: 8px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .notification-message button {
@@ -686,7 +694,6 @@ td {
   font-size: 18px;
 }
 
-
 /* Footer */
 
 .main-footer {
@@ -696,11 +703,9 @@ td {
   padding: 15px;
 }
 
-
-/* Responsive */
+/* Responsive Design */
 
 @media (max-width: 1100px) {
-
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -712,11 +717,9 @@ td {
   .content-grid {
     grid-template-columns: 1fr;
   }
-
 }
 
 @media (max-width: 700px) {
-
   .sidebar {
     width: 70px;
     min-width: 70px;
@@ -820,4 +823,7 @@ td {
     justify-content: space-between;
   }
 
+  .upload-badge {
+    white-space: nowrap;
+  }
 }

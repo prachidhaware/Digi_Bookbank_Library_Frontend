@@ -1,7 +1,13 @@
 
 import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+<<<<<<< HEAD
 import { Router } from '@angular/router';
+=======
+import { HttpErrorResponse } from '@angular/common/http';
+
+import { StudentUploadService } from '../../../core/services/student-upload.service';
+>>>>>>> upstream/main
 
 @Component({
   selector: 'app-librarian-dashboard',
@@ -12,7 +18,11 @@ import { Router } from '@angular/router';
 })
 export class LibrarianDashboardComponent {
 
+<<<<<<< HEAD
   private router = inject(Router);
+=======
+  private studentUploadService = inject(StudentUploadService);
+>>>>>>> upstream/main
 
   currentYear = new Date().getFullYear();
 
@@ -117,15 +127,16 @@ export class LibrarianDashboardComponent {
     { name: 'Operating System', issued: 27 }
   ];
 
-  // Notification
+  // Dashboard Notification
   notification = signal('');
 
   // Excel Upload States
   selectedFile = signal<File | null>(null);
   fileError = signal('');
   uploadSuccess = signal('');
+  uploading = signal(false);
 
-  // Select Excel File
+  // Select and Validate Excel File
   onFileSelected(event: Event): void {
 
     const input = event.target as HTMLInputElement;
@@ -139,7 +150,7 @@ export class LibrarianDashboardComponent {
       return;
     }
 
-    // Allowed File Extensions
+    // Allowed file formats
     const allowedExtensions = ['xlsx', 'xls', 'csv'];
 
     const extension = file.name
@@ -150,14 +161,22 @@ export class LibrarianDashboardComponent {
     if (!extension || !allowedExtensions.includes(extension)) {
 
       this.fileError.set(
-        'Invalid file format. Please select .xlsx, .xls or .csv file.'
+        'Invalid file format. Select .xlsx, .xls or .csv.'
       );
 
       input.value = '';
       return;
     }
 
-    // Maximum File Size: 10 MB
+    // Empty file validation
+    if (file.size === 0) {
+
+      this.fileError.set('The selected file is empty.');
+      input.value = '';
+      return;
+    }
+
+    // Maximum file size: 10 MB
     if (file.size > 10 * 1024 * 1024) {
 
       this.fileError.set(
@@ -171,37 +190,128 @@ export class LibrarianDashboardComponent {
     this.selectedFile.set(file);
   }
 
+<<<<<<< HEAD
   // Upload Student Excel Sheet
+=======
+  // Upload Student Excel File to Spring Boot
+>>>>>>> upstream/main
   uploadStudentList(): void {
 
     const file = this.selectedFile();
 
     if (!file) {
-      this.fileError.set('Please select a file first.');
+      this.fileError.set('Please select an Excel file first.');
       return;
     }
 
-    this.uploadSuccess.set(
-      `${file.name} selected successfully. Backend integration is pending.`
-    );
-
-    this.selectedFile.set(null);
-
-    const input = document.getElementById(
-      'studentExcel'
-    ) as HTMLInputElement | null;
-
-    if (input) {
-      input.value = '';
+    if (this.uploading()) {
+      return;
     }
+
+    this.fileError.set('');
+    this.uploadSuccess.set('');
+    this.uploading.set(true);
+
+    this.studentUploadService
+      .uploadStudentExcel(file)
+      .subscribe({
+
+        next: (response) => {
+
+          this.uploading.set(false);
+
+          // Build accurate import summary
+          const summary =
+            `${response.message} ` +
+            `Total: ${response.totalRecords}, ` +
+            `Imported: ${response.importedRecords}, ` +
+            `Skipped: ${response.skippedRecords}.`;
+
+          this.uploadSuccess.set(summary);
+
+          // Show first few row errors, if any
+          if (response.errors?.length) {
+
+            const errorSummary = response.errors
+              .slice(0, 5)
+              .join(' | ');
+
+            this.fileError.set(
+              `Some records were skipped: ${errorSummary}`
+            );
+          }
+
+          // Clear selected file after server response
+          this.selectedFile.set(null);
+          this.resetFileInput();
+
+          this.showNotification(
+            `${response.importedRecords} students imported successfully.`
+          );
+        },
+
+        error: (error: HttpErrorResponse) => {
+
+          this.uploading.set(false);
+
+          let message =
+            'Unable to upload student list. Please try again.';
+
+          if (error.status === 0) {
+
+            message =
+              'Cannot connect to backend. Check your Spring Boot server and API URL.';
+
+          } else if (error.status === 401) {
+
+            message =
+              'Your session has expired. Please login again.';
+
+          } else if (error.status === 403) {
+
+            message =
+              'You are not authorized to upload student records.';
+
+          } else if (error.status === 413) {
+
+            message =
+              'The uploaded file is too large.';
+
+          } else if (typeof error.error === 'string') {
+
+            message = error.error;
+
+          } else if (error.error?.message) {
+
+            message = error.error.message;
+
+          } else if (error.error?.error) {
+
+            message = error.error.error;
+          }
+
+          this.fileError.set(message);
+        }
+
+      });
   }
 
   // Remove Selected File
   removeSelectedFile(): void {
 
+    if (this.uploading()) {
+      return;
+    }
+
     this.selectedFile.set(null);
     this.fileError.set('');
     this.uploadSuccess.set('');
+
+    this.resetFileInput();
+  }
+
+  // Reset HTML File Input
+  private resetFileInput(): void {
 
     const input = document.getElementById(
       'studentExcel'

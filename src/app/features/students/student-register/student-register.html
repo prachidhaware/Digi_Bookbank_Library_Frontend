@@ -3,16 +3,19 @@
 
   <!-- HEADER -->
   <header class="navbar">
-
     <div class="brand">
-      <span class="brand-white">DIGI</span>
-      <span class="brand-gold">BOOK BANK</span>
+      <div class="brand-icon">D</div>
+      <div class="brand-text">
+        <span class="brand-white">DIGI</span>
+        <span class="brand-gold"> BOOK BANK</span>
+        <small>SMART DIGITAL LIBRARY</small>
+      </div>
     </div>
 
     <div class="header-label">
+      <span class="header-dot"></span>
       STUDENT MANAGEMENT PORTAL
     </div>
-
   </header>
 
   <!-- MAIN CONTENT -->
@@ -27,234 +30,377 @@
 
         <p class="small-heading">DIGI BOOK BANK</p>
 
-        <h1>Student Registration</h1>
+        <h1>
+          {{
+            currentStep === 'mobile' ? 'Mobile Verification' :
+            currentStep === 'otp' ? 'Verify OTP' :
+            currentStep === 'details' ? 'Student Registration' :
+            'Registration Successful'
+          }}
+        </h1>
 
         <p class="subtitle">
-          Enter student information to create an authorized library record.
+          {{
+            currentStep === 'mobile'
+              ? 'Verify your college-registered mobile number to continue.'
+              : currentStep === 'otp'
+              ? 'Enter the OTP sent to your registered mobile number.'
+              : currentStep === 'details'
+              ? 'Your college records have been verified. Upload your photo to complete registration.'
+              : 'Your Digi Book Bank registration has been completed.'
+          }}
         </p>
 
         <div class="gold-line"></div>
 
       </div>
 
-      <!-- FORM -->
+      <!-- STEP INDICATOR -->
+      <div class="step-indicator" *ngIf="currentStep !== 'success'">
+
+        <div class="step-item" [class.active]="currentStep === 'mobile'"
+          [class.completed]="currentStep === 'otp' || currentStep === 'details'">
+          <span>1</span>
+          <small>Mobile</small>
+        </div>
+
+        <div class="step-line"
+          [class.completed]="currentStep === 'otp' || currentStep === 'details'">
+        </div>
+
+        <div class="step-item"
+          [class.active]="currentStep === 'otp'"
+          [class.completed]="currentStep === 'details'">
+          <span>2</span>
+          <small>OTP</small>
+        </div>
+
+        <div class="step-line"
+          [class.completed]="currentStep === 'details'">
+        </div>
+
+        <div class="step-item"
+          [class.active]="currentStep === 'details'">
+          <span>3</span>
+          <small>Details</small>
+        </div>
+
+      </div>
+
+      <!-- STEP 1: MOBILE VERIFICATION -->
       <form
-        [formGroup]="registrationForm"
-        (ngSubmit)="onSubmit()"
+        *ngIf="currentStep === 'mobile'"
+        [formGroup]="mobileForm"
+        (ngSubmit)="sendOtp()"
         novalidate>
 
-        <div class="form-grid">
+        <div class="form-group full-width">
 
-          <!-- STUDENT NAME -->
-          <div class="form-group full-width">
+          <label for="mobileNumber">
+            Registered Mobile Number <span>*</span>
+          </label>
 
-            <label for="studentName">Student Full Name *</label>
-
-            <input
-              type="text"
-              id="studentName"
-              formControlName="studentName"
-              placeholder="Enter student full name"
-            />
-
-            <small class="field-error"
-              *ngIf="f.studentName.touched && f.studentName.errors?.['required']">
-              Student name is required.
-            </small>
-
-            <small class="field-error"
-              *ngIf="f.studentName.touched && f.studentName.errors?.['minlength']">
-              Name must contain at least 3 characters.
-            </small>
-
-          </div>
-
-          <!-- MOBILE NUMBER -->
-          <div class="form-group">
-
-            <label for="mobileNumber">Mobile Number *</label>
+          <div class="mobile-input">
+            <div class="country-code">+91</div>
 
             <input
-              type="tel"
               id="mobileNumber"
+              type="tel"
               maxlength="10"
+              inputmode="numeric"
               formControlName="mobileNumber"
               placeholder="Enter 10-digit mobile number"
+              autocomplete="tel-national"
             />
-
-            <small class="field-error"
-              *ngIf="f.mobileNumber.touched && f.mobileNumber.invalid">
-              Enter a valid 10-digit mobile number.
-            </small>
-
           </div>
 
-          <!-- EMAIL -->
-          <div class="form-group">
-
-            <label for="email">Email Address *</label>
-
-            <input
-              type="email"
-              id="email"
-              formControlName="email"
-              placeholder="Enter student email"
-            />
-
-            <small class="field-error"
-              *ngIf="f.email.touched && f.email.invalid">
-              Enter a valid email address.
-            </small>
-
-          </div>
-
-          <!-- DEPARTMENT -->
-          <div class="form-group">
-
-            <label for="department">Department *</label>
-
-            <select
-              id="department"
-              formControlName="department">
-
-              <option value="" disabled>Select Department</option>
-              <option value="Computer Science">Computer Science</option>
-              <option value="Information Technology">Information Technology</option>
-              <option value="Commerce">Commerce</option>
-              <option value="Science">Science</option>
-              <option value="Arts">Arts</option>
-              <option value="Management">Management</option>
-              <option value="Other">Other</option>
-
-            </select>
-
-            <small class="field-error"
-              *ngIf="f.department.touched && f.department.invalid">
-              Please select a department.
-            </small>
-
-          </div>
-
-          <!-- CLASS -->
-          <div class="form-group">
-
-            <label for="studentClass">Student Class *</label>
-
-            <select
-              id="studentClass"
-              formControlName="studentClass">
-
-              <option value="" disabled>Select Class</option>
-              <option value="First Year">First Year</option>
-              <option value="Second Year">Second Year</option>
-              <option value="Third Year">Third Year</option>
-              <option value="Final Year">Final Year</option>
-              <option value="Other">Other</option>
-
-            </select>
-
-            <small class="field-error"
-              *ngIf="f.studentClass.touched && f.studentClass.invalid">
-              Please select a class.
-            </small>
-
-          </div>
-
-          <!-- STUDENT PHOTO -->
-          <div class="form-group full-width">
-
-            <label>Student Photo *</label>
-
-            <div class="photo-upload">
-
-              <div class="photo-preview">
-
-                <img
-                  *ngIf="photoPreview"
-                  [src]="photoPreview"
-                  alt="Student photo preview"
-                />
-
-                <span *ngIf="!photoPreview" class="photo-placeholder">
-                  👤
-                </span>
-
-              </div>
-
-              <div class="photo-details">
-
-                <h3>Upload Student Photo</h3>
-
-                <p>Choose a clear student profile photograph.</p>
-
-                <label for="studentPhoto" class="photo-button">
-                  Choose Photo
-                </label>
-
-                <input
-                  type="file"
-                  id="studentPhoto"
-                  accept="image/*"
-                  (change)="onPhotoSelected($event)"
-                />
-
-                <button
-                  *ngIf="selectedPhoto"
-                  type="button"
-                  class="remove-photo"
-                  (click)="removePhoto()">
-                  Remove Photo
-                </button>
-
-                <small>JPG, PNG or other image formats. Maximum 5 MB.</small>
-
-              </div>
-
-            </div>
-
-          </div>
+          <small class="field-error"
+            *ngIf="mobileControl.touched && mobileControl.invalid">
+            Please enter a valid 10-digit Indian mobile number.
+          </small>
 
         </div>
 
-        <!-- MESSAGES -->
-        <div *ngIf="successMessage" class="success-message">
-          {{ successMessage }}
+        <div class="info-message">
+          <span class="message-icon">ⓘ</span>
+          Your mobile number must already be registered by the librarian.
+          Only authorised students can continue.
         </div>
 
-        <div *ngIf="errorMessage" class="error-message">
-          {{ errorMessage }}
+        <button
+          type="submit"
+          class="submit-button full-button"
+          [disabled]="loading">
+
+          {{ loading ? 'Checking...' : 'Send OTP →' }}
+
+        </button>
+
+      </form>
+
+      <!-- STEP 2: OTP VERIFICATION -->
+      <form
+        *ngIf="currentStep === 'otp'"
+        [formGroup]="otpForm"
+        (ngSubmit)="verifyOtp()"
+        novalidate>
+
+        <div class="otp-mobile">
+          <div class="otp-icon">✉</div>
+
+          <div>
+            <small>OTP sent to</small>
+            <strong>+91 {{ mobileNumber }}</strong>
+          </div>
+
+          <button
+            type="button"
+            class="text-button"
+            (click)="changeMobileNumber()">
+            Change
+          </button>
         </div>
 
-        <!-- BUTTONS -->
+        <div class="form-group full-width">
+
+          <label for="otp">Enter 6-Digit OTP <span>*</span></label>
+
+          <input
+            id="otp"
+            class="otp-input"
+            type="text"
+            maxlength="6"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            formControlName="otp"
+            placeholder="Enter your OTP"
+          />
+
+          <small class="field-error"
+            *ngIf="otpControl.touched && otpControl.invalid">
+            Please enter a valid 6-digit OTP.
+          </small>
+
+        </div>
+
         <div class="form-actions">
 
           <button
             type="button"
             class="reset-button"
-            (click)="resetForm()">
-            Reset
+            (click)="resendOtp()"
+            [disabled]="loading">
+            Resend OTP
           </button>
 
           <button
             type="submit"
             class="submit-button"
             [disabled]="loading">
-
-            {{ loading ? 'Saving...' : 'Register Student →' }}
-
+            {{ loading ? 'Verifying...' : 'Verify OTP →' }}
           </button>
 
         </div>
 
       </form>
 
-      <p class="form-footer">
-        SmartLibrary | Swami Vivekanand Mahavidyalaya, Latur
-      </p>
+      <!-- STEP 3: STUDENT DETAILS -->
+      <div *ngIf="currentStep === 'details' && student">
+
+        <div class="verified-banner">
+          <span class="verified-icon">✓</span>
+          Mobile number verified successfully.
+        </div>
+
+        <div class="section-heading">
+          <h2>Student Information</h2>
+          <p>These details are fetched from college records.</p>
+        </div>
+
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+            <label>Student Full Name</label>
+            <input
+              type="text"
+              [value]="student.studentName"
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input
+              type="text"
+              [value]="student.mobileNumber"
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              [value]="student.email || 'Not available'"
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Department</label>
+            <input
+              type="text"
+              [value]="student.department || 'Not available'"
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Student Class</label>
+            <input
+              type="text"
+              [value]="student.studentClass || 'Not available'"
+              readonly
+            />
+          </div>
+
+        </div>
+
+        <!-- PHOTO UPLOAD -->
+        <div class="photo-section">
+
+          <div class="section-heading">
+            <h2>Student Photograph</h2>
+            <p>Upload a recent and clear profile photograph.</p>
+          </div>
+
+          <div class="photo-upload">
+
+            <div class="photo-preview">
+
+              <img
+                *ngIf="photoPreview"
+                [src]="photoPreview"
+                alt="Student photo preview"
+              />
+
+              <div *ngIf="!photoPreview" class="photo-placeholder">
+                <span>👤</span>
+                <small>Photo Preview</small>
+              </div>
+
+            </div>
+
+            <div class="photo-details">
+
+              <h3>Upload Your Photo</h3>
+
+              <p>
+                Choose a clear photograph with your face visible.
+              </p>
+
+              <label for="studentPhoto" class="photo-button">
+                <span>＋</span> Choose Photo
+              </label>
+
+              <input
+                type="file"
+                id="studentPhoto"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onPhotoSelected($event)"
+              />
+
+              <button
+                *ngIf="selectedPhoto"
+                type="button"
+                class="remove-photo"
+                (click)="removePhoto()">
+                Remove Photo
+              </button>
+
+              <small>JPG, PNG or WEBP · Maximum 5 MB</small>
+
+              <div *ngIf="selectedPhoto" class="selected-file">
+                ✓ {{ selectedPhoto.name }}
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions registration-actions">
+
+          <button
+            type="button"
+            class="reset-button"
+            (click)="changeMobileNumber()"
+            [disabled]="loading">
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="submit-button"
+            [disabled]="loading || !selectedPhoto"
+            (click)="submitRegistration()">
+
+            {{ loading ? 'Registering...' : 'Complete Registration →' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- STEP 4: SUCCESS -->
+      <div
+        *ngIf="currentStep === 'success'"
+        class="registration-success">
+
+        <div class="success-icon">✓</div>
+
+        <p class="small-heading">DIGI BOOK BANK</p>
+
+        <h2>Registration Successful!</h2>
+
+        <p>
+          Your student registration has been completed successfully.
+          Your details and photograph have been submitted.
+        </p>
+
+        <a routerLink="/" class="submit-button home-button">
+          Back to Home
+        </a>
+
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div
+        *ngIf="successMessage && currentStep !== 'success'"
+        class="success-message">
+        <span>✓</span>
+        {{ successMessage }}
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div
+        *ngIf="errorMessage"
+        class="error-message">
+        <span>!</span>
+        {{ errorMessage }}
+      </div>
+
+      <!-- FOOTER -->
+      <div class="form-footer">
+        <p>SMART DIGITAL LIBRARY</p>
+        <span>Swami Vivekanand Mahavidyalaya, Latur</span>
+        <small>Empowering Education Through Technology</small>
+      </div>
 
     </div>
 
   </main>
 
 </div>
-
