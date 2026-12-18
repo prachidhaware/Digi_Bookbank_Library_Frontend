@@ -1,6 +1,7 @@
 
-import { Component, signal } from '@angular/core';
+import { Component, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-librarian-dashboard',
@@ -11,9 +12,16 @@ import { CommonModule } from '@angular/common';
 })
 export class LibrarianDashboardComponent {
 
+  private router = inject(Router);
+
   currentYear = new Date().getFullYear();
 
   librarianName = 'Librarian';
+
+  // Navigate to Kiosk Management
+  openKioskManagement(): void {
+    this.router.navigate(['/librarian-kiosk']);
+  }
 
   // Dashboard Statistics
   stats = [
@@ -163,7 +171,7 @@ export class LibrarianDashboardComponent {
     this.selectedFile.set(file);
   }
 
-  // Upload Student Excel Sheet (Frontend Only)
+  // Upload Student Excel Sheet
   uploadStudentList(): void {
 
     const file = this.selectedFile();
