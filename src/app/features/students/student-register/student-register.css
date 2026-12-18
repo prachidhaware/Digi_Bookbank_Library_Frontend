@@ -1,5 +1,7 @@
 
-/* MOBILE VERIFICATION */
+/* =================================
+   MOBILE VERIFICATION
+================================= */
 
 .mobile-input {
   display: flex;
@@ -8,6 +10,7 @@
   border-radius: 6px;
   background: #fffdfa;
   overflow: hidden;
+  transition: 0.2s ease;
 }
 
 .mobile-input span {
@@ -18,6 +21,8 @@
 }
 
 .mobile-input input {
+  flex: 1;
+  min-width: 0;
   border: none;
   box-shadow: none !important;
   background: transparent;
@@ -38,6 +43,10 @@
   line-height: 1.6;
 }
 
+/* =================================
+   OTP VERIFICATION
+================================= */
+
 .otp-mobile {
   background: #f9f3e6;
   color: #6b1532;
@@ -56,6 +65,14 @@
   margin-left: 8px;
   font-size: 12px;
 }
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+/* =================================
+   VERIFIED STUDENT DETAILS
+================================= */
 
 .verified-banner {
   background: #e9f6ec;
@@ -77,6 +94,96 @@
   cursor: not-allowed;
   border-color: #e2e2e2;
 }
+
+/* =================================
+   PHOTO UPLOAD
+================================= */
+
+.photo-upload {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px;
+  border: 1px dashed #bd9140;
+  border-radius: 8px;
+  background: #fffdfa;
+  margin-top: 8px;
+}
+
+.photo-preview {
+  width: 110px;
+  height: 110px;
+  min-width: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3eee8;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e3d8d4;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  font-size: 42px;
+}
+
+.photo-details h3 {
+  color: #6b1532;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.photo-details p {
+  color: #858080;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.photo-details input[type="file"] {
+  display: none;
+}
+
+.photo-button {
+  display: inline-block;
+  padding: 9px 15px;
+  background: #6b1532;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.photo-button:hover {
+  background: #4b0d1c;
+}
+
+.photo-details small {
+  display: block;
+  color: #858080;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.remove-photo {
+  display: inline-block;
+  border: none;
+  background: transparent;
+  color: #b32626;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =================================
+   SUCCESS SCREEN
+================================= */
 
 .registration-success {
   text-align: center;
@@ -117,7 +224,47 @@
   text-decoration: none;
 }
 
+/* =================================
+   BUTTON STATES
+================================= */
+
 .form-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.form-actions button {
+  transition: 0.2s ease;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+  .photo-upload {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .photo-preview {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+  }
+
+  .otp-mobile {
+    line-height: 2;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+
 }

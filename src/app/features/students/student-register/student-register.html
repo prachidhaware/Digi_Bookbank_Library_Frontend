@@ -1,6 +1,7 @@
 
 <div class="registration-page">
 
+  <!-- HEADER -->
   <header class="navbar">
     <div class="brand">
       <span class="brand-white">DIGI</span>
@@ -10,28 +11,32 @@
   </header>
 
   <main class="page-content">
-
     <div class="form-card">
 
+      <!-- HEADING -->
       <div class="form-heading">
         <div class="heading-icon">🎓</div>
         <p class="small-heading">DIGI BOOK BANK</p>
 
         <h1>
-          {{ currentStep === 'mobile' ? 'Mobile Verification' :
-             currentStep === 'otp' ? 'Verify OTP' :
-             currentStep === 'details' ? 'Student Registration' :
-             'Registration Successful' }}
+          {{
+            currentStep === 'mobile' ? 'Mobile Verification' :
+            currentStep === 'otp' ? 'Verify OTP' :
+            currentStep === 'details' ? 'Student Registration' :
+            'Registration Successful'
+          }}
         </h1>
 
         <p class="subtitle">
-          {{ currentStep === 'mobile'
+          {{
+            currentStep === 'mobile'
               ? 'Verify your college-registered mobile number to continue.'
               : currentStep === 'otp'
               ? 'Enter the OTP sent to your registered mobile number.'
               : currentStep === 'details'
               ? 'Your college records have been verified. Upload your photo to complete registration.'
-              : 'Your Digi Book Bank registration has been completed.' }}
+              : 'Your Digi Book Bank registration has been completed.'
+          }}
         </p>
 
         <div class="gold-line"></div>
@@ -45,21 +50,26 @@
         novalidate>
 
         <div class="form-group full-width">
-          <label for="mobileNumber">Registered Mobile Number *</label>
+          <label for="mobileNumber">
+            Registered Mobile Number *
+          </label>
 
           <div class="mobile-input">
             <span>+91</span>
+
             <input
               id="mobileNumber"
               type="tel"
               maxlength="10"
+              inputmode="numeric"
               formControlName="mobileNumber"
               placeholder="Enter 10-digit mobile number"
               autocomplete="tel-national"
             />
           </div>
 
-          <small class="field-error"
+          <small
+            class="field-error"
             *ngIf="mobileControl.touched && mobileControl.invalid">
             Please enter a valid 10-digit Indian mobile number.
           </small>
@@ -81,7 +91,7 @@
         </div>
       </form>
 
-      <!-- STEP 2: OTP -->
+      <!-- STEP 2: OTP VERIFICATION -->
       <form
         *ngIf="currentStep === 'otp'"
         [formGroup]="otpForm"
@@ -89,7 +99,9 @@
         novalidate>
 
         <div class="otp-mobile">
-          OTP sent to <strong>+91 {{ mobileNumber }}</strong>
+          OTP sent to
+          <strong>+91 {{ mobileNumber }}</strong>
+
           <button
             type="button"
             class="text-button"
@@ -111,7 +123,8 @@
             placeholder="Enter OTP"
           />
 
-          <small class="field-error"
+          <small
+            class="field-error"
             *ngIf="otpControl.touched && otpControl.invalid">
             Please enter a valid 6-digit OTP.
           </small>
@@ -130,6 +143,7 @@
             type="submit"
             class="submit-button"
             [disabled]="loading">
+
             {{ loading ? 'Verifying...' : 'Verify OTP →' }}
           </button>
         </div>
@@ -167,7 +181,7 @@
             <label>Email Address</label>
             <input
               type="email"
-              [value]="student.email"
+              [value]="student.email || 'Not available'"
               readonly
             />
           </div>
@@ -176,7 +190,7 @@
             <label>Department</label>
             <input
               type="text"
-              [value]="student.department"
+              [value]="student.department || 'Not available'"
               readonly
             />
           </div>
@@ -185,14 +199,13 @@
             <label>Student Class</label>
             <input
               type="text"
-              [value]="student.studentClass"
+              [value]="student.studentClass || 'Not available'"
               readonly
             />
           </div>
 
-          <!-- PHOTO -->
+          <!-- STUDENT PHOTO -->
           <div class="form-group full-width">
-
             <label>Student Photo *</label>
 
             <div class="photo-upload">
@@ -214,12 +227,15 @@
               </div>
 
               <div class="photo-details">
-
                 <h3>Upload Student Photo</h3>
 
-                <p>Choose a clear student profile photograph.</p>
+                <p>
+                  Choose a clear student profile photograph.
+                </p>
 
-                <label for="studentPhoto" class="photo-button">
+                <label
+                  for="studentPhoto"
+                  class="photo-button">
                   Choose Photo
                 </label>
 
@@ -238,19 +254,23 @@
                   Remove Photo
                 </button>
 
-                <small>JPG, PNG or WEBP. Maximum 5 MB.</small>
-
+                <small>
+                  JPG, PNG or WEBP. Maximum 5 MB.
+                </small>
               </div>
+
             </div>
           </div>
         </div>
 
+        <!-- REGISTRATION ACTIONS -->
         <div class="form-actions">
 
           <button
             type="button"
             class="reset-button"
-            (click)="changeMobileNumber()">
+            (click)="changeMobileNumber()"
+            [disabled]="loading">
             Cancel
           </button>
 
@@ -263,6 +283,7 @@
             {{ loading ? 'Registering...' : 'Complete Registration →' }}
 
           </button>
+
         </div>
       </div>
 
@@ -285,16 +306,21 @@
         </a>
       </div>
 
-      <!-- MESSAGES -->
-      <div *ngIf="successMessage && currentStep !== 'success'"
+      <!-- SUCCESS MESSAGE -->
+      <div
+        *ngIf="successMessage && currentStep !== 'success'"
         class="success-message">
         {{ successMessage }}
       </div>
 
-      <div *ngIf="errorMessage" class="error-message">
+      <!-- ERROR MESSAGE -->
+      <div
+        *ngIf="errorMessage"
+        class="error-message">
         {{ errorMessage }}
       </div>
 
+      <!-- FOOTER -->
       <p class="form-footer">
         SmartLibrary | Swami Vivekanand Mahavidyalaya, Latur
       </p>
